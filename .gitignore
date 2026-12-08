@@ -1,0 +1,15 @@
+# Exécutables compilés
+*.exe
+/datadex
+/bin/
+
+# Secrets (clés d'API, tokens)
+.env
+
+# Données générées par le serveur
+favoris.json
+*.tmp
+
+# Éditeurs
+.vscode/
+.idea/
