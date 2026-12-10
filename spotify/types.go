@@ -1,5 +1,7 @@
 package spotify
 
+import "time"
+
 // Les structs qui reçoivent le JSON de Spotify.
 // Même principe que pour Deezer : le tag `json:"..."` donne le nom de la clé.
 
@@ -62,6 +64,27 @@ type Piste struct {
 // Page : Spotify range ses listes dans { "items": [...], "total": 42, "next": "..." }.
 // [T any] veut dire « une Page de n'importe quel type » : Page[Piste], Page[AlbumResume]...
 type Page[T any] struct {
-	Items []T `json:"items"`
-	Total int `json:"total"`
+	Items    []T    `json:"items"`
+	Total    int    `json:"total"`
+	Suivante string `json:"next"` // adresse de la page suivante ("" ou null à la fin)
+}
+
+// Utilisateur : GET /me
+type Utilisateur struct {
+	ID     string  `json:"id"`
+	Nom    string  `json:"display_name"`
+	Images []Image `json:"images"`
+	Pays   string  `json:"country"`
+}
+
+// TitreAime : un élément de GET /me/tracks
+type TitreAime struct {
+	AjouteLe time.Time `json:"added_at"`
+	Piste    Piste     `json:"track"`
+}
+
+// EcouteRecente : un élément de GET /me/player/recently-played
+type EcouteRecente struct {
+	EcouteLe time.Time `json:"played_at"`
+	Piste    Piste     `json:"track"`
 }
