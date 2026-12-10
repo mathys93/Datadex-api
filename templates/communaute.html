@@ -1,0 +1,66 @@
+{{define "titre-page"}}Communauté{{end}}
+{{define "contenu"}}
+<div class="page-titre">
+  <h1>Ta <span class="degrade-texte">tribu</span> musicale</h1>
+  <p class="sous-titre">Des gens qui écoutent la même musique que toi, classés par compatibilité. Calculé à partir des vrais tops Spotify (6 derniers mois) de chacun.</p>
+</div>
+
+{{if .Ajoute}}<p class="message-ok" role="status">✓ Le profil de {{.Ajoute}} a été ajouté à la communauté.</p>{{end}}
+
+<section class="mon-profil">
+  {{if .Moi.Image}}<img class="avatar-image" src="{{.Moi.Image}}" alt="">{{else}}<span class="avatar">{{premiereLettre .Moi.Nom}}</span>{{end}}
+  <div class="mon-profil-texte">
+    <p class="surtitre">Ton style</p>
+    <h2>{{.Moi.Nom}}</h2>
+    <div class="etiquettes">
+      {{range .Moi.Artistes}}<a class="etiquette" href="/artiste/{{.ID}}">{{.Nom}}</a>{{end}}
+    </div>
+  </div>
+  <div class="mon-profil-action">
+    <a class="bouton" href="/connexion?mode=ami">+ Ajouter un ami</a>
+    <p class="note">Ton ami se connecte avec son propre compte Spotify : seuls ses tops sont gardés, jamais ses accès.</p>
+  </div>
+</section>
+
+{{if not .Autres}}
+  <div class="vide">
+    <strong>Personne d'autre pour l'instant</strong>
+    <p>Clique sur « Ajouter un ami » et laisse-le se connecter à Spotify sur cet écran. Tant que l'application Spotify est en mode développement, son adresse e-mail Spotify doit d'abord être ajoutée dans « User Management » sur le dashboard Spotify.</p>
+  </div>
+{{else}}
+  <h2>Compatibles avec toi</h2>
+  <div class="grille-profils">
+    {{range .Autres}}
+    <article class="profil">
+      <div class="profil-haut">
+        {{if .Image}}<img class="avatar-image petit" src="{{.Image}}" alt="">{{else}}<span class="avatar">{{premiereLettre .Nom}}</span>{{end}}
+        <div class="profil-nom"><strong>{{.Nom}}</strong><span class="discret">profil du {{date .MisAJour}}</span></div>
+        <div class="score"><strong>{{.Score}} %</strong><span>compatible</span></div>
+      </div>
+      <div class="jauge" role="img" aria-label="{{.Score}} % de compatibilité"><span style="width: {{.Score}}%"></span></div>
+
+      {{if .ArtistesCommuns}}
+        <h3>{{len .ArtistesCommuns}} artiste{{if gt (len .ArtistesCommuns) 1}}s{{end}} en commun</h3>
+        <div class="etiquettes">{{range .ArtistesCommuns}}<a class="etiquette commun" href="/artiste/{{.ID}}">{{.Nom}}</a>{{end}}</div>
+      {{else}}
+        <h3>Écoute surtout</h3>
+        <div class="etiquettes">{{range $i, $a := .Artistes}}{{if lt $i 5}}<a class="etiquette" href="/artiste/{{$a.ID}}">{{$a.Nom}}</a>{{end}}{{end}}</div>
+      {{end}}
+
+      {{if .TitresCommuns}}
+        <h3>Vous adorez tous les deux</h3>
+        <ul class="titres-communs">{{range $i, $t := .TitresCommuns}}{{if lt $i 3}}<li><a href="/titre/{{$t.ID}}">{{$t.Nom}}</a> <span class="discret">— {{$t.ArtistesTexte}}</span></li>{{end}}{{end}}</ul>
+      {{else if .Titres}}
+        <h3>Son titre préféré</h3>
+        <ul class="titres-communs"><li><a href="/titre/{{(index .Titres 0).ID}}">{{(index .Titres 0).Nom}}</a> <span class="discret">— {{(index .Titres 0).ArtistesTexte}}</span></li></ul>
+      {{end}}
+
+      <form action="/communaute/supprimer" method="post" class="profil-supprimer">
+        <input type="hidden" name="id" value="{{.ID}}">
+        <button class="bouton-texte" type="submit">Retirer ce profil</button>
+      </form>
+    </article>
+    {{end}}
+  </div>
+{{end}}
+{{end}}
