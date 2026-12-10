@@ -29,6 +29,10 @@ const marge = time.Minute
 // ErrNonConnecte : aucun compte Spotify n'est connecté au site.
 var ErrNonConnecte = errors.New("aucun compte Spotify connecté")
 
+// ErrSessionExpiree : Spotify refuse le refresh token (accès retiré par la
+// personne, mot de passe changé...). Il faut reconnecter le compte.
+var ErrSessionExpiree = errors.New("session Spotify expirée")
+
 // Ce que Spotify renvoie quand on demande un token :
 //
 //	{ "access_token": "BQD...", "token_type": "Bearer", "expires_in": 3600,
@@ -158,6 +162,9 @@ func demanderToken(h *http.Client, clientID, clientSecret string, parametres url
 	if reponse.StatusCode != http.StatusOK {
 		// 400 / 401 ici = identifiants faux, ou refresh token révoqué.
 		detail, _ := io.ReadAll(io.LimitReader(reponse.Body, 500))
+		if reponse.StatusCode == http.StatusBadRequest && strings.Contains(string(detail), "invalid_grant") {
+			return r, fmt.Errorf("%w : %s", ErrSessionExpiree, strings.TrimSpace(string(detail)))
+		}
 		return r, fmt.Errorf("token refusé par Spotify (HTTP %d) : %s", reponse.StatusCode, strings.TrimSpace(string(detail)))
 	}
 	if err := json.NewDecoder(reponse.Body).Decode(&r); err != nil {
