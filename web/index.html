@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datadex — ta musique, ta semaine, ta tribu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Barre de navigation : à gauche sur ordinateur, en bas sur téléphone -->
+  <nav class="nav">
+    <a class="logo" href="#/">Data<span>dex</span></a>
+    <a class="nav-lien" href="#/" data-route="recherche">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span>Rechercher</span>
+    </a>
+    <a class="nav-lien" href="#/communaute" data-route="communaute">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6M15 14.5c3 .2 5.3 2 6 5.5"/></svg>
+      <span>Communauté</span>
+    </a>
+    <a class="nav-lien" href="#/recap" data-route="recap">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span>Mon recap</span>
+    </a>
+    <a class="nav-lien" href="#/favoris" data-route="favoris">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>
+      <span>Favoris</span>
+    </a>
+  </nav>
+
+  <!-- Chaque page est dessinée ici par le JavaScript -->
+  <main id="vue" tabindex="-1"></main>
+
+  <!-- Lecteur : toujours visible, il continue de jouer quand on change de page -->
+  <footer class="lecteur" id="lecteur" hidden>
+    <div class="lecteur-titre">
+      <img id="lecteur-pochette" alt="">
+      <div>
+        <strong id="lecteur-nom"></strong>
+        <a id="lecteur-artiste" href="#/"></a>
+      </div>
+    </div>
+    <div class="lecteur-centre">
+      <div class="lecteur-boutons">
+        <button id="btn-prec" aria-label="Titre précédent">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg>
+        </button>
+        <button id="btn-lecture" class="rond" aria-label="Lecture">
+          <svg viewBox="0 0 24 24" class="ico-play"><path d="M7 4.5v15L19.5 12Z"/></svg>
+          <svg viewBox="0 0 24 24" class="ico-pause"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></svg>
+        </button>
+        <button id="btn-suiv" aria-label="Titre suivant">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg>
+        </button>
+      </div>
+      <div class="lecteur-barre">
+        <span id="temps-actuel">0:00</span>
+        <input type="range" id="progression" min="0" max="30" step="0.1" value="0" aria-label="Position dans l'extrait">
+        <span id="temps-total">0:30</span>
+      </div>
+    </div>
+    <div class="lecteur-volume">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4ZM16.5 8.5a5 5 0 0 1 0 7"/></svg>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </div>
+  </footer>
+
+  <div class="infobulle" id="infobulle" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
