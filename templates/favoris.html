@@ -1,0 +1,34 @@
+{{define "titre-page"}}Favoris{{end}}
+{{define "contenu"}}
+<div class="page-titre">
+  <h1>Les <span class="degrade-texte">favoris</span></h1>
+  <p class="sous-titre">Une liste commune à tous les visiteurs du site, enregistrée sur le serveur. Clique sur le cœur pour retirer un titre.</p>
+</div>
+
+{{if eq .Pagination.NbResultats 0}}
+  <div class="vide">
+    <strong>Aucun favori pour l'instant</strong>
+    <p>Clique sur le cœur à côté d'un titre pour l'ajouter ici.</p>
+    <a class="bouton" href="/bibliotheque">Parcourir la bibliothèque</a>
+  </div>
+{{else}}
+  <ol class="favoris-liste">
+    {{range .Pagination.Titres}}
+    <li class="favori-carte">
+      <a href="/titre/{{.ID}}">{{if .Image}}<img src="{{.Image}}" alt="" loading="lazy">{{end}}</a>
+      <div class="infos">
+        <a class="nom" href="/titre/{{.ID}}">{{.Nom}}</a>
+        <span class="artistes">{{if .ArtisteID}}<a href="/artiste/{{.ArtisteID}}">{{.ArtistesTexte}}</a>{{else}}{{.ArtistesTexte}}{{end}}</span>
+        <span class="discret">{{.Album}} · {{.Duree}} · ajouté le {{date .AjouteLe}}</span>
+      </div>
+      <form action="/favoris/supprimer" method="post">
+        <input type="hidden" name="id" value="{{.ID}}">
+        <input type="hidden" name="retour" value="{{$.URL}}">
+        <button class="bouton secondaire petit" type="submit" aria-label="Retirer {{.Nom}} des favoris">Retirer</button>
+      </form>
+    </li>
+    {{end}}
+  </ol>
+  {{template "pagination" dict "P" .Pagination "Chemin" "/favoris" "Garder" .Requete}}
+{{end}}
+{{end}}

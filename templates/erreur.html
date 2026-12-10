@@ -1,0 +1,12 @@
+{{define "titre-page"}}{{.Titre}}{{end}}
+{{define "contenu"}}
+<section class="erreur-page">
+  <p class="erreur-code">{{.Code}}</p>
+  <h1>{{.Titre}}</h1>
+  <p class="sous-titre">{{.Message}}</p>
+  <div class="erreur-actions">
+    {{if .ProposerConnexion}}<a class="bouton" href="/connexion">Connecter mon compte Spotify</a>{{end}}
+    <a class="bouton secondaire" href="/">Retour à l'accueil</a>
+  </div>
+</section>
+{{end}}

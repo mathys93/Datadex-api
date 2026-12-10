@@ -1,0 +1,91 @@
+{{/* Morceaux réutilisés par plusieurs pages. */}}
+
+{{define "icone-loupe"}}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>{{end}}
+{{define "icone-coeur"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>{{end}}
+{{define "icone-play"}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12Z"/></svg>{{end}}
+
+{{/* Bouton favori : dict "Titre" <Titre> "Favoris" <map> "URL" <adresse de retour> */}}
+{{define "favori"}}
+  {{if index .Favoris .Titre.ID}}
+    <form action="/favoris/supprimer" method="post" class="form-favori">
+      <input type="hidden" name="id" value="{{.Titre.ID}}">
+      <input type="hidden" name="retour" value="{{.URL}}">
+      <button type="submit" class="coeur aime" title="Retirer des favoris" aria-label="Retirer {{.Titre.Nom}} des favoris">{{template "icone-coeur"}}</button>
+    </form>
+  {{else}}
+    <form action="/favoris/ajouter" method="post" class="form-favori">
+      <input type="hidden" name="id" value="{{.Titre.ID}}">
+      <input type="hidden" name="retour" value="{{.URL}}">
+      <button type="submit" class="coeur" title="Ajouter aux favoris" aria-label="Ajouter {{.Titre.Nom}} aux favoris">{{template "icone-coeur"}}</button>
+    </form>
+  {{end}}
+{{end}}
+
+{{/* Liste de titres : dict "Titres" <[]Titre> "Favoris" <map> "URL" <adresse> "Depart" <n° du premier> */}}
+{{define "liste-titres"}}
+  {{$racine := .}}
+  <ol class="titres" start="{{.Depart}}">
+    <li class="titres-entete" aria-hidden="true">
+      <span>#</span><span></span><span>Titre</span><span>Album</span><span>Sortie</span><span>Durée</span><span></span>
+    </li>
+    {{range $i, $t := .Titres}}
+    <li class="titre-ligne">
+      <span class="num">{{plus $i $racine.Depart}}</span>
+      <a href="/titre/{{$t.ID}}" class="pochette-lien" tabindex="-1" aria-hidden="true">
+        {{if $t.Image}}<img src="{{$t.Image}}" alt="" loading="lazy" width="52" height="52">{{else}}<span class="pochette-vide"></span>{{end}}
+      </a>
+      <div class="infos">
+        <a class="nom" href="/titre/{{$t.ID}}">{{if $t.Explicite}}<span class="explicite" title="Paroles explicites">E</span>{{end}}{{$t.Nom}}</a>
+        <span class="artistes">{{if $t.ArtisteID}}<a href="/artiste/{{$t.ArtisteID}}">{{$t.ArtistesTexte}}</a>{{else}}{{$t.ArtistesTexte}}{{end}}</span>
+      </div>
+      <a class="album" href="/album/{{$t.AlbumID}}">{{$t.Album}}</a>
+      <span class="annee">{{if $t.Annee}}{{$t.Annee}}{{end}}</span>
+      <span class="duree">{{$t.Duree}}</span>
+      {{template "favori" dict "Titre" $t "Favoris" $racine.Favoris "URL" $racine.URL}}
+    </li>
+    {{end}}
+  </ol>
+{{end}}
+
+{{/* Grille de pochettes : dict "Titres" <[]Titre> */}}
+{{define "grille-titres"}}
+  <div class="grille-cartes">
+    {{range .Titres}}
+    <a class="carte" href="/titre/{{.ID}}">
+      <div class="carte-image">
+        {{if .Image}}<img src="{{.Image}}" alt="" loading="lazy">{{end}}
+        <span class="carte-play">{{template "icone-play"}}</span>
+      </div>
+      <strong>{{.Nom}}</strong>
+      <span>{{.ArtistesTexte}}</span>
+    </a>
+    {{end}}
+  </div>
+{{end}}
+
+{{/* Barre de pagination + choix du nombre par page : dict "P" <Page> "Chemin" <"/bibliotheque"> "Garder" <url.Values à conserver> */}}
+{{define "pagination"}}
+  {{if gt .P.NbResultats 0}}
+  <nav class="pagination" aria-label="Pagination">
+    <p class="pagination-info">{{.P.Premier}}–{{.P.Dernier}} sur {{.P.NbResultats}}</p>
+    <div class="pagination-pages">
+      {{if .P.Precedente}}<a class="page-lien" href="{{.P.Precedente}}" rel="prev">← Préc.</a>{{else}}<span class="page-lien desactive">← Préc.</span>{{end}}
+      {{range .P.Liens}}
+        {{if .Ellipse}}<span class="page-ellipse">…</span>
+        {{else if .Actuel}}<span class="page-lien actuel" aria-current="page">{{.Numero}}</span>
+        {{else}}<a class="page-lien" href="{{.URL}}">{{.Numero}}</a>{{end}}
+      {{end}}
+      {{if .P.Suivante}}<a class="page-lien" href="{{.P.Suivante}}" rel="next">Suiv. →</a>{{else}}<span class="page-lien desactive">Suiv. →</span>{{end}}
+    </div>
+    <form class="par-page" method="get" action="{{.Chemin}}">
+      {{range $cle, $valeurs := .Garder}}{{if and (ne $cle "par") (ne $cle "page")}}{{range $valeurs}}<input type="hidden" name="{{$cle}}" value="{{.}}">{{end}}{{end}}{{end}}
+      <label>Par page
+        <select name="par">
+          {{range .P.ParPageListe}}<option value="{{.}}" {{if eq . $.P.ParPage}}selected{{end}}>{{.}}</option>{{end}}
+        </select>
+      </label>
+      <button class="bouton secondaire petit" type="submit">OK</button>
+    </form>
+  </nav>
+  {{end}}
+{{end}}

@@ -1,0 +1,47 @@
+{{define "titre-page"}}{{.Artiste.Nom}}{{end}}
+{{define "contenu"}}
+<section class="detail detail-artiste">
+  <div class="detail-visuel rond">
+    {{if .Image}}<img src="{{.Image}}" alt="Photo de {{.Artiste.Nom}}">{{else}}<span class="avatar geant">{{premiereLettre .Artiste.Nom}}</span>{{end}}
+  </div>
+  <div class="detail-infos">
+    <p class="surtitre">Artiste</p>
+    <h1>{{.Artiste.Nom}}</h1>
+    <dl class="fiche">
+      {{if .MesTitres}}<div><dt>Dans ta bibliothèque</dt><dd>{{len .MesTitres}} titre{{if gt (len .MesTitres) 1}}s{{end}}</dd></div>{{end}}
+      {{if .Albums}}<div><dt>Sorties récentes</dt><dd>{{len .Albums}}</dd></div>{{end}}
+    </dl>
+    <div class="detail-actions">
+      <a class="bouton secondaire" href="https://open.spotify.com/artist/{{.Artiste.ID}}" target="_blank" rel="noopener">Ouvrir dans Spotify ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Écouter</h2>
+  <iframe class="lecteur-spotify" title="Lecteur Spotify : {{.Artiste.Nom}}" src="https://open.spotify.com/embed/artist/{{.Artiste.ID}}?theme=0" height="352" loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</section>
+
+{{if .MesTitres}}
+<section>
+  <h2>Ses titres dans ta bibliothèque</h2>
+  {{template "liste-titres" dict "Titres" .MesTitres "Favoris" .Favoris "URL" .URL "Depart" 1}}
+</section>
+{{end}}
+
+{{if .Albums}}
+<section>
+  <h2>Discographie</h2>
+  <div class="grille-cartes">
+    {{range .Albums}}
+    <a class="carte" href="/album/{{.ID}}">
+      <div class="carte-image">{{if .Images}}<img src="{{(index .Images 0).URL}}" alt="" loading="lazy">{{end}}</div>
+      <strong>{{.Nom}}</strong>
+      <span>{{.Type}} · {{annee .DateSortie}}</span>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

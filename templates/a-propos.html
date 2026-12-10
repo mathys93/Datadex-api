@@ -1,0 +1,60 @@
+{{define "titre-page"}}À propos{{end}}
+{{define "contenu"}}
+<div class="page-titre">
+  <h1>À propos de <span class="degrade-texte">Datadex</span></h1>
+  <p class="sous-titre">Projet « DataDex : fetch &amp; show » — un site en Go qui exploite l'API Web de Spotify.</p>
+</div>
+
+<div class="a-propos">
+  <section class="bloc">
+    <h2>Le projet</h2>
+    <p>Datadex se connecte à un compte Spotify et transforme ses données d'écoute en site web : une bibliothèque à explorer, un recap hebdomadaire façon « wrapped », et une page communauté qui compare les goûts de plusieurs comptes.</p>
+    <ul class="liste-points">
+      <li><strong>Recherche</strong> sur le titre, les artistes et l'album, faite en Go (accents et majuscules ignorés).</li>
+      <li><strong>Filtres cumulables</strong> : décennie, durée, type de sortie, paroles explicites et provenance.</li>
+      <li><strong>Pagination</strong> avec 10, 20, 30 ou 50 titres par page, au choix.</li>
+      <li><strong>Favoris</strong> communs à tous les visiteurs, enregistrés dans <code>data/favoris.json</code>.</li>
+      <li><strong>Tokens renouvelés automatiquement</strong> : token d'application et token du compte (refresh token).</li>
+    </ul>
+  </section>
+
+  <section class="bloc">
+    <h2>L'API et les endpoints</h2>
+    <dl class="endpoints">
+      <div><dt>GET /me</dt><dd>Profil du compte connecté.</dd></div>
+      <div><dt>GET /me/tracks</dt><dd>Titres likés (collection principale).</dd></div>
+      <div><dt>GET /me/top/tracks</dt><dd>Titres les plus écoutés (4 semaines, 6 mois, 1 an).</dd></div>
+      <div><dt>GET /me/top/artists</dt><dd>Artistes les plus écoutés (recap, communauté).</dd></div>
+      <div><dt>GET /me/player/recently-played</dt><dd>50 dernières écoutes, relevées toutes les 15 min pour l'historique.</dd></div>
+      <div><dt>GET /tracks/{id}</dt><dd>Détails d'un titre.</dd></div>
+      <div><dt>GET /albums/{id}</dt><dd>Détails d'un album et ses pistes.</dd></div>
+      <div><dt>GET /artists/{id}</dt><dd>Détails d'un artiste.</dd></div>
+      <div><dt>GET /artists/{id}/albums</dt><dd>Discographie d'un artiste.</dd></div>
+    </dl>
+  </section>
+</div>
+
+<section class="faq">
+  <h2>Retour d'expérience</h2>
+
+  <details open>
+    <summary>Quelle a été ta principale difficulté et comment l'as-tu surmontée ?</summary>
+    <p>La gestion des tokens Spotify. Un token ne dure qu'une heure, et les données personnelles demandent en plus la connexion du compte (OAuth). J'ai écrit un gestionnaire de token protégé par un verrou (<code>sync.Mutex</code>), qui renouvelle le token une minute avant son expiration grâce à une goroutine, et qui en redemande un si Spotify répond 401. Le même code sert pour le token de l'application et pour celui du compte.</p>
+  </details>
+
+  <details>
+    <summary>De quelle fonctionnalité es-tu le plus fier et comment l'as-tu implémentée ?</summary>
+    <p>Le recap de la semaine. Spotify ne donne que les 50 dernières écoutes : le serveur les relève donc toutes les 15 minutes et les ajoute à <code>data/historique.json</code> en évitant les doublons. Le recap parcourt ensuite ce fichier pour calculer les minutes, le top des titres et des artistes, les écoutes par jour et par heure. Les graphiques sont dessinés uniquement en HTML et CSS.</p>
+  </details>
+
+  <details>
+    <summary>Qu'as-tu appris sur les API et sur Go, et quelles ressources t'ont le plus aidé ?</summary>
+    <p>Une API peut changer : en mode développement, Spotify ne renvoie plus la popularité, les genres ni le nombre d'abonnés d'un artiste. Il faut donc vérifier les vraies réponses (Postman, programme d'exploration) avant de concevoir les fonctionnalités. Côté Go : les génériques (<code>Page[T]</code>, <code>Fichier[T]</code>), <code>html/template</code>, le routage de <code>net/http</code> avec <code>{id}</code>, et <code>errors.Is</code> pour choisir la bonne page d'erreur. Ressources : la documentation de l'API Web de Spotify et la documentation officielle de Go (pkg.go.dev).</p>
+  </details>
+
+  <details>
+    <summary>Que ferais-tu différemment si c'était à refaire ?</summary>
+    <p>Je vérifierais plus tôt les limites du mode développement de Spotify, avant de choisir les filtres. J'écrirais aussi les tests de la recherche et des filtres dès le début, au lieu de tout tester à la main dans le navigateur.</p>
+  </details>
+</section>
+{{end}}

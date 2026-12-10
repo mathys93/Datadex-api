@@ -1,0 +1,97 @@
+{{define "titre-page"}}Bibliothèque{{end}}
+{{define "contenu"}}
+<div class="page-titre">
+  <h1>Ta <span class="degrade-texte">bibliothèque</span></h1>
+  <p class="sous-titre">{{.Total}} titres : tes titres likés, tes tops Spotify et tes écoutes récentes.</p>
+</div>
+
+<div class="mise-en-page-filtres">
+  <form class="filtres" method="get" action="/bibliotheque">
+    <h2 class="filtres-titre">Filtres</h2>
+
+    <label class="champ">
+      <span>Rechercher</span>
+      <input type="search" name="q" value="{{.Filtres.Recherche}}" placeholder="Titre, artiste, album" maxlength="100">
+    </label>
+
+    <label class="champ">
+      <span>Décennie de sortie</span>
+      <select name="decennie">
+        <option value="">Toutes</option>
+        {{range .Decennies}}<option value="{{.}}" {{if eq . $.Filtres.Decennie}}selected{{end}}>Années {{.}}</option>{{end}}
+      </select>
+    </label>
+
+    <fieldset class="champ">
+      <legend>Durée</legend>
+      <div class="choix">
+        <label><input type="radio" name="duree" value="" {{if eq .Filtres.Duree ""}}checked{{end}}><span>Toutes</span></label>
+        <label><input type="radio" name="duree" value="courte" {{if eq .Filtres.Duree "courte"}}checked{{end}}><span>&lt; 3 min</span></label>
+        <label><input type="radio" name="duree" value="moyenne" {{if eq .Filtres.Duree "moyenne"}}checked{{end}}><span>3 – 5 min</span></label>
+        <label><input type="radio" name="duree" value="longue" {{if eq .Filtres.Duree "longue"}}checked{{end}}><span>&gt; 5 min</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="champ">
+      <legend>Type de sortie</legend>
+      <div class="choix">
+        <label><input type="radio" name="type" value="" {{if eq .Filtres.Type ""}}checked{{end}}><span>Tous</span></label>
+        <label><input type="radio" name="type" value="album" {{if eq .Filtres.Type "album"}}checked{{end}}><span>Album</span></label>
+        <label><input type="radio" name="type" value="single" {{if eq .Filtres.Type "single"}}checked{{end}}><span>Single</span></label>
+        <label><input type="radio" name="type" value="compilation" {{if eq .Filtres.Type "compilation"}}checked{{end}}><span>Compilation</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="champ">
+      <legend>Paroles explicites</legend>
+      <div class="choix">
+        <label><input type="radio" name="explicite" value="" {{if eq .Filtres.Explicite ""}}checked{{end}}><span>Peu importe</span></label>
+        <label><input type="radio" name="explicite" value="oui" {{if eq .Filtres.Explicite "oui"}}checked{{end}}><span>Oui</span></label>
+        <label><input type="radio" name="explicite" value="non" {{if eq .Filtres.Explicite "non"}}checked{{end}}><span>Non</span></label>
+      </div>
+    </fieldset>
+
+    <label class="champ">
+      <span>Provenance</span>
+      <select name="source">
+        <option value="">Toute la bibliothèque</option>
+        <option value="aime" {{if eq .Filtres.Source "aime"}}selected{{end}}>Titres likés</option>
+        <option value="top" {{if eq .Filtres.Source "top"}}selected{{end}}>Mes tops</option>
+        <option value="recent" {{if eq .Filtres.Source "recent"}}selected{{end}}>Écoutés récemment</option>
+      </select>
+    </label>
+
+    <label class="champ">
+      <span>Trier par</span>
+      <select name="tri">
+        <option value="">Date du like</option>
+        <option value="titre" {{if eq .Filtres.Tri "titre"}}selected{{end}}>Titre (A → Z)</option>
+        <option value="artiste" {{if eq .Filtres.Tri "artiste"}}selected{{end}}>Artiste (A → Z)</option>
+        <option value="recent" {{if eq .Filtres.Tri "recent"}}selected{{end}}>Sortie la plus récente</option>
+        <option value="ancien" {{if eq .Filtres.Tri "ancien"}}selected{{end}}>Sortie la plus ancienne</option>
+        <option value="duree" {{if eq .Filtres.Tri "duree"}}selected{{end}}>Les plus longs</option>
+      </select>
+    </label>
+
+    <input type="hidden" name="par" value="{{.Pagination.ParPage}}">
+    <div class="filtres-actions">
+      <button class="bouton" type="submit">Appliquer</button>
+      <a class="bouton secondaire" href="/bibliotheque">Réinitialiser</a>
+    </div>
+  </form>
+
+  <section class="resultats">
+    {{if eq .Pagination.NbResultats 0}}
+      <div class="vide">
+        <strong>Aucun titre ne correspond</strong>
+        <p>Essaie d'enlever un filtre ou de changer ta recherche.</p>
+        <a class="bouton secondaire" href="/bibliotheque">Tout afficher</a>
+      </div>
+    {{else}}
+      {{template "pagination" dict "P" .Pagination "Chemin" "/bibliotheque" "Garder" .Requete}}
+      {{template "liste-titres" dict "Titres" .Pagination.Titres "Favoris" .Favoris "URL" .URL "Depart" .Pagination.Premier}}
+      {{template "pagination" dict "P" .Pagination "Chemin" "/bibliotheque" "Garder" .Requete}}
+    {{end}}
+  </section>
+</div>
+{{end}}

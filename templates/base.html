@@ -1,0 +1,64 @@
+{{define "base"}}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "titre-page" .}}Datadex{{end}} · Datadex</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="/">Data<span>dex</span></a>
+
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="/" {{if eq .Page "accueil"}}class="actif" aria-current="page"{{end}}>Accueil</a>
+        <a href="/bibliotheque" {{if eq .Page "bibliotheque"}}class="actif" aria-current="page"{{end}}>Bibliothèque</a>
+        <a href="/recap" {{if eq .Page "recap"}}class="actif" aria-current="page"{{end}}>Recap</a>
+        <a href="/communaute" {{if eq .Page "communaute"}}class="actif" aria-current="page"{{end}}>Communauté</a>
+        <a href="/favoris" {{if eq .Page "favoris"}}class="actif" aria-current="page"{{end}}>Favoris</a>
+        <a href="/a-propos" {{if eq .Page "a-propos"}}class="actif" aria-current="page"{{end}}>À propos</a>
+      </nav>
+
+      <form class="recherche-entete" action="/recherche" method="get" role="search">
+        <input type="search" name="q" value="{{.RechercheEnTete}}" placeholder="Titre, artiste, album…" aria-label="Rechercher dans ta bibliothèque" maxlength="100">
+        <button type="submit" aria-label="Rechercher">{{template "icone-loupe"}}</button>
+      </form>
+
+      <div class="compte">
+        {{if .Connecte}}
+          <span class="compte-nom" title="Compte Spotify connecté"><span class="point-vert"></span>{{.NomCompte}}</span>
+          <form action="/deconnexion" method="post">
+            <button class="bouton-texte" type="submit">Déconnexion</button>
+          </form>
+        {{else}}
+          <a class="bouton petit" href="/connexion">Connecter Spotify</a>
+        {{end}}
+      </div>
+    </div>
+  </header>
+
+  <main class="contenu">
+    {{template "contenu" .}}
+  </main>
+
+  <footer class="pied">
+    <div class="pied-interieur">
+      <div>
+        <a class="logo" href="/">Data<span>dex</span></a>
+        <p>Ta musique, ta semaine, ta tribu. Projet DataDex « fetch &amp; show » — {{.AnneeActuelle}}.</p>
+      </div>
+      <nav aria-label="Liens du pied de page">
+        <a href="/">Accueil</a>
+        <a href="/bibliotheque">Bibliothèque</a>
+        <a href="/recap">Recap</a>
+        <a href="/communaute">Communauté</a>
+        <a href="/favoris">Favoris</a>
+        <a href="/a-propos">À propos</a>
+      </nav>
+      <p class="pied-source">Données fournies par l'API Web de Spotify. Datadex n'est pas affilié à Spotify.</p>
+    </div>
+  </footer>
+</body>
+</html>{{end}}

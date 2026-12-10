@@ -1,0 +1,40 @@
+{{define "titre-page"}}{{.Titre.Nom}}{{end}}
+{{define "contenu"}}
+<section class="detail">
+  <div class="detail-visuel">
+    {{if .Titre.ImageGrande}}<img src="{{.Titre.ImageGrande}}" alt="Pochette de {{.Titre.Album}}">{{end}}
+  </div>
+  <div class="detail-infos">
+    <p class="surtitre">Titre{{if .Titre.Explicite}} · <span class="explicite">E</span> explicite{{end}}</p>
+    <h1>{{.Titre.Nom}}</h1>
+    <p class="detail-artistes">
+      {{range $i, $a := .Piste.Artistes}}{{if $i}}, {{end}}<a href="/artiste/{{$a.ID}}">{{$a.Nom}}</a>{{end}}
+    </p>
+
+    <dl class="fiche">
+      <div><dt>Album</dt><dd><a href="/album/{{.Titre.AlbumID}}">{{.Titre.Album}}</a></dd></div>
+      <div><dt>Sortie</dt><dd>{{.Titre.DateSortie}}</dd></div>
+      <div><dt>Durée</dt><dd>{{.Titre.Duree}}</dd></div>
+      <div><dt>Piste</dt><dd>n° {{.Piste.NumeroPiste}}</dd></div>
+      <div><dt>Type</dt><dd>{{.Titre.TypeAlbum}}</dd></div>
+      {{if .DansBibliotheque}}
+        {{if .DansBibliotheque.A "aime"}}<div><dt>Liké le</dt><dd>{{date .DansBibliotheque.AjouteLe}}</dd></div>{{end}}
+        {{if .DansBibliotheque.A "top"}}<div><dt>Statut</dt><dd>Dans tes tops Spotify 🔥</dd></div>{{end}}
+      {{end}}
+      {{if .NbEcoutes}}<div><dt>Écouté</dt><dd>{{.NbEcoutes}} fois (dernière : {{jour .DerniereEcoute}})</dd></div>{{end}}
+    </dl>
+
+    <div class="detail-actions">
+      {{template "favori" dict "Titre" .Titre "Favoris" .Favoris "URL" .URL}}
+      <span class="discret">{{if index .Favoris .Titre.ID}}Dans les favoris{{else}}Ajouter aux favoris{{end}}</span>
+      <a class="bouton secondaire" href="https://open.spotify.com/track/{{.Titre.ID}}" target="_blank" rel="noopener">Ouvrir dans Spotify ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Écouter</h2>
+  <iframe class="lecteur-spotify" title="Lecteur Spotify : {{.Titre.Nom}}" src="https://open.spotify.com/embed/track/{{.Titre.ID}}?theme=0" height="152" loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</section>
+{{end}}

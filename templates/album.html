@@ -1,0 +1,35 @@
+{{define "titre-page"}}{{.Album.Nom}}{{end}}
+{{define "contenu"}}
+<section class="detail">
+  <div class="detail-visuel">
+    {{if .Image}}<img src="{{.Image}}" alt="Pochette de {{.Album.Nom}}">{{end}}
+  </div>
+  <div class="detail-infos">
+    <p class="surtitre">{{.Album.Type}}</p>
+    <h1>{{.Album.Nom}}</h1>
+    <p class="detail-artistes">
+      {{range $i, $a := .Album.Artistes}}{{if $i}}, {{end}}<a href="/artiste/{{$a.ID}}">{{$a.Nom}}</a>{{end}}
+    </p>
+    <dl class="fiche">
+      <div><dt>Sortie</dt><dd>{{.Album.DateSortie}}</dd></div>
+      <div><dt>Pistes</dt><dd>{{.Album.NbPistes}}</dd></div>
+      <div><dt>Durée</dt><dd>{{.DureeTotale}} min</dd></div>
+      {{if .Album.Label}}<div><dt>Label</dt><dd>{{.Album.Label}}</dd></div>{{end}}
+    </dl>
+    <div class="detail-actions">
+      <a class="bouton secondaire" href="https://open.spotify.com/album/{{.Album.ID}}" target="_blank" rel="noopener">Ouvrir dans Spotify ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Écouter l'album</h2>
+  <iframe class="lecteur-spotify" title="Lecteur Spotify : {{.Album.Nom}}" src="https://open.spotify.com/embed/album/{{.Album.ID}}?theme=0" height="352" loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</section>
+
+<section>
+  <h2>Titres</h2>
+  {{template "liste-titres" dict "Titres" .Titres "Favoris" .Favoris "URL" .URL "Depart" 1}}
+</section>
+{{end}}

@@ -1,0 +1,97 @@
+{{define "titre-page"}}Accueil{{end}}
+{{define "contenu"}}
+{{if not .Connecte}}
+  <section class="hero">
+    <div class="hero-texte">
+      <p class="surtitre">Ton Spotify, raconté autrement</p>
+      <h1>Ta musique, ta semaine, <span class="degrade-texte">ta tribu</span>.</h1>
+      <p class="hero-sous-titre">Datadex se branche sur ton compte Spotify pour fouiller toute ta bibliothèque, te raconter ta semaine d'écoute façon « wrapped » et te trouver des gens qui ont les mêmes goûts que toi.</p>
+      <a class="bouton grand" href="/connexion">Connecter mon compte Spotify</a>
+      <p class="note">Avant la première connexion, ajoute <code>{{.RedirectURI}}</code> dans les « Redirect URIs » de ton application sur le dashboard Spotify.</p>
+    </div>
+    <div class="hero-deco" aria-hidden="true">
+      <div class="disque"></div>
+      <div class="egaliseur"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="trois-colonnes">
+    <article class="fonction">
+      <span class="fonction-num">01</span>
+      <h2>Ta bibliothèque</h2>
+      <p>Tous tes titres likés, tes tops et tes écoutes récentes au même endroit. Cherche, filtre par décennie, durée, type de sortie ou contenu explicite.</p>
+    </article>
+    <article class="fonction">
+      <span class="fonction-num">02</span>
+      <h2>Ton recap</h2>
+      <p>Chaque semaine : tes minutes d'écoute, ton son de la semaine, tes artistes favoris et l'heure à laquelle tu écoutes le plus.</p>
+    </article>
+    <article class="fonction">
+      <span class="fonction-num">03</span>
+      <h2>Ta tribu</h2>
+      <p>Tes amis connectent leur compte une fois, et Datadex calcule votre compatibilité musicale à partir de vos vrais tops.</p>
+    </article>
+  </section>
+{{else}}
+  <section class="bonjour">
+    {{if .Avatar}}<img class="avatar-image" src="{{.Avatar}}" alt="">{{else}}<span class="avatar">{{premiereLettre .Moi.Nom}}</span>{{end}}
+    <div>
+      <p class="surtitre">Bon retour</p>
+      <h1>Salut {{.Moi.Nom}} 👋</h1>
+      {{if .DerniereEcoute}}<p class="sous-titre">Dernière écoute le {{jour .DerniereEcoute}} à {{heure .DerniereEcoute}}.</p>{{end}}
+    </div>
+  </section>
+
+  <section class="tuiles">
+    <a class="tuile vibrante" href="/recap">
+      <span class="tuile-libelle">Cette semaine</span>
+      <strong>{{.MinutesSemaine}} min</strong>
+      <span>{{.EcoutesSemaine}} écoute{{if gt .EcoutesSemaine 1}}s{{end}} enregistrée{{if gt .EcoutesSemaine 1}}s{{end}} → voir le recap</span>
+    </a>
+    <a class="tuile" href="/bibliotheque?source=aime">
+      <span class="tuile-libelle">Titres likés</span>
+      <strong>{{.NbAimes}}</strong>
+      <span>dans ta bibliothèque</span>
+    </a>
+    <a class="tuile" href="/bibliotheque">
+      <span class="tuile-libelle">Bibliothèque</span>
+      <strong>{{.NbCollection}}</strong>
+      <span>titres différents à explorer</span>
+    </a>
+    <a class="tuile" href="/communaute">
+      <span class="tuile-libelle">Communauté</span>
+      <strong>Ta tribu</strong>
+      <span>qui écoute comme toi ?</span>
+    </a>
+  </section>
+
+  {{if .Recents}}
+  <section>
+    <div class="section-titre"><h2>Écouté récemment</h2><a href="/bibliotheque?source=recent">Tout voir</a></div>
+    {{template "grille-titres" dict "Titres" .Recents}}
+  </section>
+  {{end}}
+
+  {{if .TopArtistes}}
+  <section>
+    <div class="section-titre"><h2>Tes artistes du moment</h2><span class="discret">4 dernières semaines</span></div>
+    <div class="grille-artistes">
+      {{range $i, $a := .TopArtistes}}
+      <a class="carte-artiste" href="/artiste/{{$a.ID}}">
+        {{if $a.Images}}<img src="{{(index $a.Images 0).URL}}" alt="" loading="lazy">{{else}}<span class="avatar grand">{{premiereLettre $a.Nom}}</span>{{end}}
+        <strong>{{$a.Nom}}</strong>
+        <span>#{{plus $i 1}}</span>
+      </a>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+
+  {{if .TopTitres}}
+  <section>
+    <div class="section-titre"><h2>Tes titres du moment</h2><a href="/bibliotheque?source=top">Tous tes tops</a></div>
+    {{template "liste-titres" dict "Titres" .TopTitres "Favoris" .Favoris "URL" .URL "Depart" 1}}
+  </section>
+  {{end}}
+{{end}}
+{{end}}

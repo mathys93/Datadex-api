@@ -13,3 +13,6 @@ favoris.json
 # Éditeurs
 .vscode/
 .idea/
+
+# Données du serveur (favoris, historique, profils, session Spotify)
+data/
