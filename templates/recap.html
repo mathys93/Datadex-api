@@ -1,0 +1,123 @@
+{{define "titre-page"}}Recap de la semaine{{end}}
+{{define "contenu"}}
+<div class="page-titre">
+  <h1>Ton <span class="degrade-texte">recap</span> de la semaine</h1>
+  <p class="sous-titre">Calculé à partir de tes vraies écoutes Spotify{{if .DepuisLe}}, enregistrées par Datadex depuis le {{date .DepuisLe}}{{end}}.</p>
+</div>
+
+<nav class="semaine-nav" aria-label="Changer de semaine">
+  <a class="bouton secondaire petit" href="{{.Precedente}}">← Semaine précédente</a>
+  <strong>{{date .Debut}} – {{date .DernierJour}}</strong>
+  {{if .Suivante}}<a class="bouton secondaire petit" href="{{.Suivante}}">Semaine suivante →</a>{{else}}<span class="bouton secondaire petit desactive">Semaine suivante →</span>{{end}}
+</nav>
+
+{{if eq .NbEcoutes 0}}
+  <div class="vide">
+    <strong>Aucune écoute enregistrée pour cette semaine</strong>
+    <p>Spotify ne donne que les 50 dernières écoutes : Datadex les relève toutes les 15 minutes tant que le serveur tourne. Écoute de la musique sur Spotify, puis reviens ici.</p>
+  </div>
+{{else}}
+<div class="recap">
+  <section class="diapo vibrante large">
+    <p class="surtitre">Temps d'écoute</p>
+    <p class="enorme">{{.Minutes}}</p>
+    <p>minutes de musique, en {{.NbEcoutes}} écoute{{if gt .NbEcoutes 1}}s{{end}}.
+      {{if .Evolution}}{{if .EvolutionPositive}}<strong>+{{.Evolution}} %</strong>{{else}}<strong>{{.Evolution}} %</strong>{{end}} par rapport à la semaine d'avant.{{end}}</p>
+  </section>
+
+  <section class="diapo violet petit">
+    <p class="surtitre">Ta personnalité</p>
+    <p class="moyen">{{.Personnalite}}</p>
+    <p>{{.PersonnaliteTexte}}</p>
+  </section>
+
+  <section class="diapo rose plein">
+    <p class="surtitre">Ton son de la semaine</p>
+    <div class="son-semaine">
+      {{if .SonDeLaSemaine.Titre.ImageGrande}}<img src="{{.SonDeLaSemaine.Titre.ImageGrande}}" alt="">{{end}}
+      <div>
+        <h2><a href="/titre/{{.SonDeLaSemaine.ID}}">{{.SonDeLaSemaine.Nom}}</a></h2>
+        <p>{{.SonDeLaSemaine.Detail}} · écouté {{.SonDeLaSemaine.Ecoutes}} fois</p>
+        <a class="bouton" href="/titre/{{.SonDeLaSemaine.ID}}">{{template "icone-play"}} Le réécouter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo moitie">
+    <p class="surtitre">Top artistes de la semaine</p>
+    <ol class="classement">
+      {{range $i, $a := .TopArtistes}}
+      <li>
+        <span class="rang">{{plus $i 1}}</span>
+        {{if $a.Image}}<img src="{{$a.Image}}" alt="" loading="lazy">{{end}}
+        <a class="nom" href="/artiste/{{$a.ID}}">{{$a.Nom}}</a>
+        <span class="barre-h" title="{{$a.Ecoutes}} écoutes"><span style="width: {{$a.Largeur}}%"></span></span>
+        <span class="compte">{{$a.Ecoutes}}</span>
+      </li>
+      {{end}}
+    </ol>
+  </section>
+
+  <section class="diapo moitie">
+    <p class="surtitre">En chiffres</p>
+    <div class="chiffres">
+      <div><strong>{{.NbTitres}}</strong><span>titres différents</span></div>
+      <div><strong>{{.NbArtistes}}</strong><span>artistes</span></div>
+      <div><strong>{{.Nouveaux}}</strong><span>nouveaux artistes</span></div>
+      <div><strong>{{.HeureFavorite}}h</strong><span>ton heure : {{.Moment}}</span></div>
+    </div>
+  </section>
+
+  <section class="diapo moitie">
+    <p class="surtitre">Écoutes par jour</p>
+    <p>Ton grand jour : <strong>{{.JourMax}}</strong>, avec {{.JourMaxValeur}} écoute{{if gt .JourMaxValeur 1}}s{{end}}.</p>
+    <div class="graphique jours" role="img" aria-label="Écoutes par jour{{range .Jours}}, {{.Info}}{{end}}">
+      {{range .Jours}}
+      <div class="colonne" data-info="{{.Info}}">
+        {{if .Max}}<span class="valeur-max" style="bottom: {{.Hauteur}}%">{{.Valeur}}</span>{{end}}
+        <span class="barre" style="height: {{.Hauteur}}%"></span>
+      </div>
+      {{end}}
+    </div>
+    <div class="axe jours">{{range .Jours}}<span>{{.Libelle}}</span>{{end}}</div>
+  </section>
+
+  <section class="diapo moitie">
+    <p class="surtitre">Ta journée en musique</p>
+    <p>Tu écoutes le plus vers <strong>{{.HeureFavorite}}h</strong>.</p>
+    <div class="graphique heures" role="img" aria-label="Écoutes par heure{{range .Heures}}{{if .Valeur}}, {{.Info}}{{end}}{{end}}">
+      {{range .Heures}}
+      <div class="colonne" data-info="{{.Info}}"><span class="barre" style="height: {{.Hauteur}}%"></span></div>
+      {{end}}
+    </div>
+    <div class="axe heures">{{range .Heures}}<span>{{.Libelle}}</span>{{end}}</div>
+  </section>
+</div>
+
+<section>
+  <h2>Tes titres les plus écoutés de la semaine</h2>
+  {{template "liste-titres" dict "Titres" .TitresTop "Favoris" .Favoris "URL" .URL "Depart" 1}}
+</section>
+{{end}}
+
+{{if or .TopArtistesMois .TopTitresMois}}
+<section class="mois">
+  <div class="section-titre"><h2>Ton mois selon Spotify</h2><span class="discret">Classement officiel Spotify, 4 dernières semaines</span></div>
+  <div class="mois-grille">
+    {{if .TopArtistesMois}}
+    <div class="grille-artistes compacte">
+      {{range $i, $a := .TopArtistesMois}}
+      <a class="carte-artiste" href="/artiste/{{$a.ID}}">
+        {{if $a.Images}}<img src="{{(index $a.Images 0).URL}}" alt="" loading="lazy">{{else}}<span class="avatar grand">{{premiereLettre $a.Nom}}</span>{{end}}
+        <strong>{{$a.Nom}}</strong><span>#{{plus $i 1}}</span>
+      </a>
+      {{end}}
+    </div>
+    {{end}}
+    {{if .TopTitresMois}}
+      {{template "liste-titres" dict "Titres" .TopTitresMois "Favoris" .Favoris "URL" .URL "Depart" 1}}
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}
