@@ -1,0 +1,207 @@
+[
+  {
+    "genre": "Rap US",
+    "nom": "Kendrick Lamar",
+    "id": "2YZyLoL8N0Wb9xBt1NhZWg"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "J. Cole",
+    "id": "6l3HvQ5sa6mXTsMTB19rO5"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Travis Scott",
+    "id": "0Y5tJX1MQlPlqiwlOH1tJY"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Drake",
+    "id": "3TVXtAsR1Inumwj472S9r4"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Nicki Minaj",
+    "id": "0hCNtLu0JehylgoiP8L4Gh"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "21 Savage",
+    "id": "1URnnhqYAYcrqrcwql10ft"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Tyler, The Creator",
+    "id": "4V8LLVI7PbaPR0K2TGSxFF"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Megan Thee Stallion",
+    "id": "181bsRPaVXVlUKXrxwZfHK"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Doja Cat",
+    "id": "5cj0lLjcoR7YOSnhnX0Po5"
+  },
+  {
+    "genre": "Rap US",
+    "nom": "Lil Baby",
+    "id": "5f7VJjfbwm532GiveGC0ZK"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Jul",
+    "id": "3IW7ScrzXmPvZhB27hmfgy"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Ninho",
+    "id": "6Te49r3A6f5BiIgBRxH7FH"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "PNL",
+    "id": "3NH8t45zOTqzlZgBvZRjvB"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Damso",
+    "id": "2UwqpfQtNuhBwviIC0f2ie"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "SCH",
+    "id": "2kXKa3aAFngGz2P4GjG5w2"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Orelsan",
+    "id": "4FpJcNgOvIpSBeJgRg3OfN"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Booba",
+    "id": "58wXmynHaAWI5hwlPZP3qL"
+  },
+  {
+    "genre": "Rap FR",
+    "nom": "Nekfeu",
+    "id": "4LXBc13z5EWsc5N32bLxfH"
+  },
+  {
+    "genre": "Pop",
+    "nom": "Taylor Swift",
+    "id": "06HL4z0CvFAxyc27GXpf02"
+  },
+  {
+    "genre": "Pop",
+    "nom": "The Weeknd",
+    "id": "1Xyo4u8uXC1ZmMpatF05PJ"
+  },
+  {
+    "genre": "Pop",
+    "nom": "Dua Lipa",
+    "id": "6M2wZ9GZgrQXHCFfjv46we"
+  },
+  {
+    "genre": "Pop",
+    "nom": "Billie Eilish",
+    "id": "6qqNVTkY8uBg9cP3Jd7DAH"
+  },
+  {
+    "genre": "Pop",
+    "nom": "Ariana Grande",
+    "id": "66CXWjxzNUsdJxJ2JdwvnR"
+  },
+  {
+    "genre": "Pop",
+    "nom": "Harry Styles",
+    "id": "6KImCVD70vtIoJWnq6nGn3"
+  },
+  {
+    "genre": "R\u0026B",
+    "nom": "SZA",
+    "id": "7tYKF4w9nC0nq9CsPZTHyP"
+  },
+  {
+    "genre": "R\u0026B",
+    "nom": "Frank Ocean",
+    "id": "2h93pZq0e7k5yf4dywlkpM"
+  },
+  {
+    "genre": "R\u0026B",
+    "nom": "Beyoncé",
+    "id": "6vWDO969PvNqNYHIOW5v0m"
+  },
+  {
+    "genre": "R\u0026B",
+    "nom": "Rihanna",
+    "id": "5pKCCKE2ajJHZ9KAiaK11H"
+  },
+  {
+    "genre": "R\u0026B",
+    "nom": "USHER",
+    "id": "23zg3TcAtWQy7J6upgbUnj"
+  },
+  {
+    "genre": "Rock",
+    "nom": "Arctic Monkeys",
+    "id": "7Ln80lUS6He07XvHI8qqHH"
+  },
+  {
+    "genre": "Rock",
+    "nom": "Queen",
+    "id": "1dfeR4HaWDbWqFHLkxsg1d"
+  },
+  {
+    "genre": "Rock",
+    "nom": "Nirvana",
+    "id": "6olE6TJLqED3rqDCT0FyPh"
+  },
+  {
+    "genre": "Rock",
+    "nom": "Red Hot Chili Peppers",
+    "id": "0L8ExT028jH3ddEcZwqJJ5"
+  },
+  {
+    "genre": "Rock",
+    "nom": "The Strokes",
+    "id": "0epOFNiUfyON9EYx7Tpr6V"
+  },
+  {
+    "genre": "Rock",
+    "nom": "Linkin Park",
+    "id": "6XyY86QOPPrYVGvF9ch6wz"
+  },
+  {
+    "genre": "Electro",
+    "nom": "Daft Punk",
+    "id": "4tZwfgrHOc3mvqYlEYSvVi"
+  },
+  {
+    "genre": "Electro",
+    "nom": "Justice",
+    "id": "1gR0gsQYfi6joyO1dlp76N"
+  },
+  {
+    "genre": "Electro",
+    "nom": "David Guetta",
+    "id": "1Cs0zKBU1kc0i8ypK3B9ai"
+  },
+  {
+    "genre": "Electro",
+    "nom": "Calvin Harris",
+    "id": "7CajNmpbOovFoOoasH2HaY"
+  },
+  {
+    "genre": "Electro",
+    "nom": "Avicii",
+    "id": "1vCWHaC5f2uS3yhpwWbIA6"
+  },
+  {
+    "genre": "Electro",
+    "nom": "Kavinsky",
+    "id": "0UF7XLthtbSF2Eur7559oV"
+  }
+]
