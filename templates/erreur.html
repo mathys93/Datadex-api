@@ -1,0 +1,19 @@
+{{/* Page d'erreur commune : 404, 500, 503... .Donnees est une site.Erreur. */}}
+{{define "contenu"}}
+{{with .Donnees}}
+<section class="erreur {{if eq .Code 503}}erreur--alerte{{end}}">
+  <p class="erreur__code">{{.Code}}</p>
+  <h1>{{.Titre}}</h1>
+  <p class="erreur__texte">{{.Message}}</p>
+  <div class="actions">
+    {{if eq .Code 503}}
+    <a class="bouton bouton--alerte" href="">Réessayer</a>
+    <a class="bouton bouton--contour" href="/favoris">Mes favoris</a>
+    {{else}}
+    <a class="bouton" href="/">Retour à l'accueil</a>
+    <a class="bouton bouton--contour" href="/albums">Voir les albums</a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

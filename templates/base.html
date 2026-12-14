@@ -1,0 +1,46 @@
+{{/* Gabarit commun : en-tête + menu + pied de page.
+     Chaque page remplit le bloc "contenu". */}}
+{{define "base"}}<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · {{.Titre}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/transitions.css">
+</head>
+<body>
+<header class="entete">
+  <div class="conteneur entete__ligne">
+    <a class="logo" href="/">Data<span>Dex</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="/" {{if eq .Menu "accueil"}}aria-current="page"{{end}}>Accueil</a>
+      <a href="/albums" {{if eq .Menu "albums"}}aria-current="page"{{end}}>Albums</a>
+      <a href="/favoris" {{if eq .Menu "favoris"}}aria-current="page"{{end}}>Favoris</a>
+      <a href="/a-propos" {{if eq .Menu "a-propos"}}aria-current="page"{{end}}>À propos</a>
+    </nav>
+    <form class="recherche" action="/recherche" method="get" role="search">
+      <label for="q" class="invisible">Rechercher un album ou un artiste</label>
+      <input id="q" name="q" type="search" placeholder="Album ou artiste…" required>
+      <button class="bouton" type="submit">Rechercher</button>
+    </form>
+  </div>
+</header>
+
+<main class="conteneur">
+{{template "contenu" .}}
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied__ligne">
+    <span><strong>DataDex</strong> · projet étudiant 2026</span>
+    <span>Données : Spotify · Wikipedia · Ticketmaster</span>
+    <a href="/a-propos">À propos du projet</a>
+  </div>
+</footer>
+</body>
+</html>
+{{end}}

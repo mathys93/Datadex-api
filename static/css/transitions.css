@@ -1,0 +1,48 @@
+/* =========================================================
+   DataDex — transitions (que du CSS, aucun JavaScript)
+   ========================================================= */
+
+/* Fondu entre deux pages (Chrome / Edge ; ailleurs, changement normal) */
+@view-transition { navigation: auto; }
+.entete { view-transition-name: entete; }
+.pied   { view-transition-name: pied; }
+::view-transition-old(root) { animation: sortie .25s ease both; }
+::view-transition-new(root) { animation: entree .3s ease both; }
+@keyframes sortie { to   { opacity: 0; transform: translateY(-8px); } }
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } }
+
+/* Menu et liens */
+a, .menu a { transition: color .2s ease, background-color .2s ease; }
+.menu a:hover:not([aria-current]) { background: var(--accent-fond); color: var(--accent-clair); }
+
+/* Boutons : se soulèvent au survol, s'enfoncent au clic */
+.bouton { transition: transform .15s ease, filter .15s ease, background-color .2s ease, box-shadow .2s ease; }
+.bouton:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 8px 20px -8px rgba(167, 139, 250, .6); }
+.bouton--contour:hover { background: var(--accent-fond); filter: none; box-shadow: none; }
+.bouton:active { transform: translateY(0) scale(.97); }
+
+/* Cartes de genre : la bordure s'allume */
+.genre { transition: border-color .2s ease, transform .2s ease; }
+.genre:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+/* Pastilles d'artistes : léger zoom et contour violet */
+.avatar { transition: transform .25s ease, box-shadow .25s ease; }
+.artiste:hover .avatar { transform: scale(1.06); box-shadow: 0 0 0 3px var(--accent); }
+
+/* Apparition des blocs au chargement */
+main > *, .grille-genres > * { animation: apparition .45s ease both; }
+.grille-genres > :nth-child(2) { animation-delay: .04s; }
+.grille-genres > :nth-child(3) { animation-delay: .08s; }
+.grille-genres > :nth-child(4) { animation-delay: .12s; }
+.grille-genres > :nth-child(5) { animation-delay: .16s; }
+.grille-genres > :nth-child(n+6) { animation-delay: .2s; }
+@keyframes apparition { from { opacity: 0; transform: translateY(14px); } }
+
+/* Accessibilité : tout est coupé si l'utilisateur a réduit les animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,45 @@
+{{/* Page À propos : présentation + FAQ demandée par le sujet (4 questions). */}}
+{{define "contenu"}}
+<div class="etroit">
+<section class="intro intro--court">
+  <h1>À propos de DataDex</h1>
+  <p class="intro__texte">DataDex est un projet étudiant : un site en Go qui récupère la discographie de {{len .Donnees.Artistes}} artistes sur l'API Spotify, puis fait lui-même la recherche, les filtres, la pagination et les favoris.</p>
+</section>
+
+<section class="bloc trois-cartes" aria-label="Le projet en bref">
+  <div class="carte">
+    <h2 class="carte__titre">Technologies</h2>
+    <p>Go (bibliothèque standard), html/template, HTML, CSS. Aucun JavaScript pour les données.</p>
+  </div>
+  <div class="carte">
+    <h2 class="carte__titre">Sources</h2>
+    <p>Spotify (albums, artistes, titres), Wikipedia (biographies), Ticketmaster (concerts).</p>
+  </div>
+  <div class="carte">
+    <h2 class="carte__titre">Fonctionnalités</h2>
+    <p>Recherche, 3 filtres cumulables, pagination 10/20/30, favoris persistants.</p>
+  </div>
+</section>
+
+<section class="bloc faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Retour d'expérience</h2>
+  {{/* À compléter avec tes propres réponses. */}}
+  <details open>
+    <summary>Quelle a été ma principale difficulté, et comment l'ai-je surmontée ?</summary>
+    <p>[Ta réponse, avec un exemple du projet : par exemple le token Spotify qui expire toutes les heures.]</p>
+  </details>
+  <details open>
+    <summary>De quelle fonctionnalité suis-je le plus fier, et comment l'ai-je implémentée ?</summary>
+    <p>[Ta réponse, avec un exemple du projet.]</p>
+  </details>
+  <details open>
+    <summary>Qu'ai-je appris sur les API et sur Go, et quelles ressources m'ont le plus aidé ?</summary>
+    <p>[Ta réponse, avec un exemple du projet.]</p>
+  </details>
+  <details open>
+    <summary>Que ferais-je différemment si c'était à refaire ?</summary>
+    <p>[Ta réponse, avec un exemple du projet.]</p>
+  </details>
+</section>
+</div>
+{{end}}

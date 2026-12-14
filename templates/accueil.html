@@ -1,0 +1,44 @@
+{{/* Page d'accueil. .Donnees est le catalogue (artistes.json). */}}
+{{define "contenu"}}
+{{with .Donnees}}
+<section class="intro">
+  <p class="surtitre">{{len .Artistes}} artistes · {{len .Genres}} genres · données Spotify</p>
+  <h1>Toute la discographie de tes artistes, au même endroit.</h1>
+  <p class="intro__texte">Parcours les albums du rap US au rock, filtre par genre, type ou décennie, et garde tes préférés dans les favoris.</p>
+  <div class="actions">
+    <a class="bouton" href="/albums">Explorer les albums</a>
+    <a class="bouton bouton--contour" href="/favoris">Voir les favoris</a>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-genres">
+  <h2 id="t-genres">Par genre</h2>
+  <div class="grille-genres">
+    {{range .Genres}}
+    <a class="genre genre--{{slug .Nom}}" href="/albums?genre={{.Nom}}">
+      <span class="genre__repere"></span>
+      <span class="genre__nom">{{.Nom}}</span>
+      <span class="genre__nb">{{len .Artistes}} artistes</span>
+    </a>
+    {{end}}
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-artistes">
+  <h2 id="t-artistes">Les artistes de la collection</h2>
+  {{range .Genres}}
+  <h3 class="sous-titre">{{.Nom}}</h3>
+  <ul class="liste-artistes">
+    {{range .Artistes}}
+    <li>
+      <a class="artiste" href="/artiste/{{.ID}}">
+        <span class="avatar">{{initiales .Nom}}</span>
+        <span class="artiste__nom">{{.Nom}}</span>
+      </a>
+    </li>
+    {{end}}
+  </ul>
+  {{end}}
+</section>
+{{end}}
+{{end}}

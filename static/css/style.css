@@ -1,0 +1,189 @@
+/* =========================================================
+   DataDex — style principal (repris de la maquette validée)
+   ========================================================= */
+
+/* --- Couleurs et polices : les mêmes variables que dans Figma --- */
+:root {
+  --fond: #0E0E12;
+  --surface: #17171F;
+  --surface-2: #121218;
+  --bordure: #26262F;
+  --bordure-champ: #33333F;
+  --bordure-bouton: #3A3A48;
+  --texte: #F2F2F5;
+  --texte-2: #D4D4DC;
+  --texte-doux: #A1A1AE;
+  --texte-inactif: #5E5E6B;
+  --accent: #A78BFA;
+  --accent-clair: #C4B5FD;
+  --accent-fond: #1E1B2E;
+  --sur-accent: #14101F;
+  --alerte: #FBBF24;
+  --sur-alerte: #1F1600;
+  --titre: 'Space Grotesk', system-ui, sans-serif;
+  --corps: Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.5 var(--corps);
+}
+
+a { color: var(--accent-clair); }
+a:hover { color: #E9D5FF; }
+h1, h2, h3 { font-family: var(--titre); margin: 0; line-height: 1.1; }
+p { margin: 0; }
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.invisible {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.conteneur { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+main.conteneur { flex: 1; padding-bottom: 72px; }
+.etroit { max-width: 860px; margin: 0 auto; }
+
+/* --- En-tête --- */
+.entete { border-bottom: 1px solid var(--bordure); }
+.entete__ligne {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 12px 28px; padding-top: 14px; padding-bottom: 14px;
+}
+.logo {
+  font: 700 24px var(--titre);
+  color: var(--texte);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.menu { display: flex; flex-wrap: wrap; gap: 4px; }
+.menu a {
+  padding: 10px 14px; border-radius: 8px;
+  color: var(--texte-2); text-decoration: none; font-weight: 500;
+}
+.menu a[aria-current="page"] { background: var(--accent-fond); color: var(--accent-clair); }
+
+.recherche { margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px; }
+.recherche input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 14px;
+  border-radius: 10px; border: 1px solid var(--bordure-champ);
+  background: var(--surface); color: var(--texte); font: inherit;
+}
+.recherche input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* --- Boutons --- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; padding: 0 20px;
+  border: 0; border-radius: 12px;
+  background: var(--accent); color: var(--sur-accent);
+  font: 600 16px var(--corps); text-decoration: none; cursor: pointer;
+}
+.bouton:hover { color: var(--sur-accent); }
+.recherche .bouton { height: 44px; padding: 0 16px; border-radius: 10px; }
+.bouton--contour { background: transparent; border: 1px solid var(--bordure-bouton); color: var(--texte); }
+.bouton--contour:hover { color: var(--texte); }
+.bouton--alerte { background: var(--alerte); color: var(--sur-alerte); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+/* --- Sections --- */
+.intro { padding: 72px 0 56px; display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+.intro--court { padding: 48px 0 8px; gap: 14px; }
+.intro h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; }
+.intro--court h1 { font-size: 44px; }
+.intro__texte { color: var(--texte-doux); font-size: 18px; max-width: 620px; }
+.intro--court .intro__texte { color: var(--texte-2); max-width: none; line-height: 1.6; }
+.surtitre {
+  color: var(--accent-clair); font-weight: 600; font-size: 13px;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+
+.bloc { padding-bottom: 56px; }
+.bloc > h2 { font-size: 28px; margin-bottom: 20px; }
+.sous-titre { font-size: 18px; color: var(--texte-2); margin: 24px 0 12px; }
+
+/* --- Cartes de genre --- */
+.grille-genres { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.genre {
+  padding: 20px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--bordure);
+  text-decoration: none; display: flex; flex-direction: column; gap: 6px;
+}
+.genre__repere { width: 28px; height: 6px; border-radius: 3px; background: var(--couleur-genre, var(--accent)); }
+.genre__nom { font: 700 20px var(--titre); color: var(--texte); }
+.genre__nb { color: var(--texte-doux); font-size: 14px; }
+.genre--rap-us   { --couleur-genre: #A78BFA; }
+.genre--rap-fr   { --couleur-genre: #F472B6; }
+.genre--pop      { --couleur-genre: #FBBF24; }
+.genre--r-b      { --couleur-genre: #FB923C; }
+.genre--rock     { --couleur-genre: #60A5FA; }
+.genre--electro  { --couleur-genre: #34D399; }
+
+/* --- Artistes (pastilles rondes) --- */
+.liste-artistes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+.artiste {
+  width: 112px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  text-align: center; text-decoration: none;
+}
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #2F3B5C; color: var(--texte);
+  font: 700 24px var(--titre);
+}
+.artiste__nom { color: var(--texte); font-weight: 600; font-size: 14px; }
+
+/* --- Cartes simples (À propos) --- */
+.trois-cartes { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 36px; }
+.carte {
+  flex: 1 1 220px; padding: 20px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--bordure);
+}
+.carte__titre { font-size: 18px; margin-bottom: 6px; }
+.carte p { color: var(--texte-doux); font-size: 15px; line-height: 1.6; }
+
+/* --- FAQ --- */
+.faq { display: flex; flex-direction: column; gap: 14px; }
+.faq > h2 { font-size: 30px; margin-bottom: 4px; }
+.faq details {
+  padding: 18px 22px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--bordure);
+}
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+.faq details p { margin-top: 10px; color: var(--texte-doux); line-height: 1.6; }
+
+/* --- Page d'erreur --- */
+.erreur {
+  margin: 56px 0 0; padding: 48px; max-width: 760px;
+  border-radius: 20px; background: var(--surface); border: 1px solid var(--bordure);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.erreur__code { font: 700 96px/1 var(--titre); color: var(--accent); }
+.erreur--alerte .erreur__code { color: var(--alerte); }
+.erreur h1 { font-size: 36px; }
+.erreur__texte { color: var(--texte-doux); max-width: 460px; }
+
+/* --- Pied de page --- */
+.pied { border-top: 1px solid var(--bordure); }
+.pied__ligne {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  padding-top: 24px; padding-bottom: 24px; color: var(--texte-doux); font-size: 14px;
+}
+.pied strong { color: var(--texte); }
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  .recherche { margin-left: 0; max-width: none; }
+  .intro { padding-top: 40px; }
+  .erreur { padding: 28px; }
+  .erreur__code { font-size: 72px; }
+}
