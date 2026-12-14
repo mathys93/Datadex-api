@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · À propos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{font:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; line-height: 1.5">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">À propos de DataDex</h1>
+<p style="margin: 0; color: #D4D4DC; font-size: 18px">DataDex est un projet étudiant : un site en Go qui récupère la discographie de 41 artistes sur l'API Spotify, puis fait lui-même la recherche, les filtres, la pagination et les favoris.</p>
+</section>
+
+<section aria-labelledby="t-tech" style="display: flex; flex-wrap: wrap; gap: 16px">
+<h2 id="t-tech" class="sr">Le projet en bref</h2>
+<div style="flex: 1 1 220px; background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 20px">
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Technologies</p>
+<p style="margin: 0; color: #A1A1AE; font-size: 15px">Go (bibliothèque standard), html/template, HTML, CSS. Aucun JavaScript pour les données.</p>
+</div>
+<div style="flex: 1 1 220px; background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 20px">
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Sources</p>
+<p style="margin: 0; color: #A1A1AE; font-size: 15px">Spotify (albums, artistes, titres), Wikipedia (biographies), Ticketmaster (concerts).</p>
+</div>
+<div style="flex: 1 1 220px; background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 20px">
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Fonctionnalités</p>
+<p style="margin: 0; color: #A1A1AE; font-size: 15px">Recherche, 3 filtres cumulables, pagination 10/20/30, favoris persistants.</p>
+</div>
+</section>
+
+<section aria-labelledby="t-faq" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="t-faq" style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Retour d'expérience</h2>
+
+<details open="open" style="background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 18px 22px">
+<summary style="cursor: pointer; font-weight: 600; font-size: 18px">Quelle a été ma principale difficulté, et comment l'ai-je surmontée ?</summary>
+<p style="margin: 10px 0 0; color: #A1A1AE">[Ta réponse, avec un exemple du projet : par exemple le token Spotify qui expire toutes les heures.]</p>
+</details>
+
+<details open="open" style="background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 18px 22px">
+<summary style="cursor: pointer; font-weight: 600; font-size: 18px">De quelle fonctionnalité suis-je le plus fier, et comment l'ai-je implémentée ?</summary>
+<p style="margin: 10px 0 0; color: #A1A1AE">[Ta réponse, avec un exemple du projet.]</p>
+</details>
+
+<details open="open" style="background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 18px 22px">
+<summary style="cursor: pointer; font-weight: 600; font-size: 18px">Qu'ai-je appris sur les API et sur Go, et quelles ressources m'ont le plus aidé ?</summary>
+<p style="margin: 10px 0 0; color: #A1A1AE">[Ta réponse, avec un exemple du projet.]</p>
+</details>
+
+<details open="open" style="background: #17171F; border: 1px solid #26262F; border-radius: 14px; padding: 18px 22px">
+<summary style="cursor: pointer; font-weight: 600; font-size: 18px">Que ferais-je différemment si c'était à refaire ?</summary>
+<p style="margin: 10px 0 0; color: #A1A1AE">[Ta réponse, avec un exemple du projet.]</p>
+</details>
+
+</section>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · Random Access Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{font:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; box-sizing: border-box">
+<nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #A1A1AE; margin-bottom: 28px"><a href="albums.html">Albums</a> / Electro / Random Access Memories</nav>
+
+<section style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; margin-bottom: 48px">
+<div style="flex: 0 1 320px; aspect-ratio: 1 / 1; border-radius: 16px; background: #2F5C45; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.05; color: #F2F2F5">Random Access Memories</div>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; color: #C4B5FD; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Album · Electro</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.05">Random Access Memories</h1>
+<p style="margin: 0; font-size: 18px"><a href="artiste.html" style="color: #F2F2F5; font-weight: 600">Daft Punk</a></p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; color: #A1A1AE">
+<div style="display: flex; gap: 6px"><dt>Sortie</dt><dd style="margin: 0; color: #F2F2F5">20 mai 2013</dd></div>
+<div style="display: flex; gap: 6px"><dt>Titres</dt><dd style="margin: 0; color: #F2F2F5">13</dd></div>
+<div style="display: flex; gap: 6px"><dt>Durée</dt><dd style="margin: 0; color: #F2F2F5">74 min</dd></div>
+<div style="display: flex; gap: 6px"><dt>Label</dt><dd style="margin: 0; color: #F2F2F5">Columbia</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<button type="button" style="height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: #A78BFA; color: #14101F; font: inherit; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+Ajouter aux favoris</button>
+<a href="artiste.html" style="height: 48px; box-sizing: border-box; padding: 0 20px; border-radius: 12px; border: 1px solid #3A3A48; color: #F2F2F5; text-decoration: none; font-weight: 600; display: flex; align-items: center">Voir l'artiste</a>
+<a href="album.html" style="height: 48px; box-sizing: border-box; padding: 0 20px; border-radius: 12px; border: 1px solid #3A3A48; color: #F2F2F5; text-decoration: none; font-weight: 600; display: flex; align-items: center">Ouvrir dans Spotify</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="t-pistes">
+<h2 id="t-pistes" style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Titres</h2>
+<div style="overflow-x: auto; border: 1px solid #26262F; border-radius: 14px">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr style="background: #17171F; color: #A1A1AE; text-align: left">
+<th scope="col" style="padding: 12px 16px; width: 48px; font-weight: 500">#</th>
+<th scope="col" style="padding: 12px 16px; font-weight: 500">Titre</th>
+<th scope="col" style="padding: 12px 16px; width: 120px; font-weight: 500">Explicite</th>
+<th scope="col" style="padding: 12px 16px; width: 80px; font-weight: 500; text-align: right">Durée</th>
+</tr>
+</thead>
+<tbody>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">1</td>
+<td style="padding: 10px 16px; font-weight: 500">Give Life Back to Music</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">4:34</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">2</td>
+<td style="padding: 10px 16px; font-weight: 500">The Game of Love</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">5:21</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">3</td>
+<td style="padding: 10px 16px; font-weight: 500">Giorgio by Moroder</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">9:04</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">4</td>
+<td style="padding: 10px 16px; font-weight: 500">Within</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">3:48</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">5</td>
+<td style="padding: 10px 16px; font-weight: 500">Instant Crush</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">5:37</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">6</td>
+<td style="padding: 10px 16px; font-weight: 500">Lose Yourself to Dance</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">5:53</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">7</td>
+<td style="padding: 10px 16px; font-weight: 500">Touch</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">8:18</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">8</td>
+<td style="padding: 10px 16px; font-weight: 500">Get Lucky</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">6:09</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">9</td>
+<td style="padding: 10px 16px; font-weight: 500">Beyond</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">4:50</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">10</td>
+<td style="padding: 10px 16px; font-weight: 500">Motherboard</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">5:41</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">11</td>
+<td style="padding: 10px 16px; font-weight: 500">Fragments of Time</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">4:39</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">12</td>
+<td style="padding: 10px 16px; font-weight: 500">Doin' it Right</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">4:11</td>
+</tr>
+
+<tr style="border-top: 1px solid #26262F">
+<td style="padding: 10px 16px; color: #A1A1AE">13</td>
+<td style="padding: 10px 16px; font-weight: 500">Contact</td>
+<td style="padding: 10px 16px; color: #A1A1AE">Non</td>
+<td style="padding: 10px 16px; color: #A1A1AE; text-align: right; font-variant-numeric: tabular-nums">6:21</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

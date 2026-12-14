@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · Albums</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+select,input{font:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box">
+<h1 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Albums</h1>
+<p style="margin: 0 0 32px; color: #A1A1AE">412 albums de 41 artistes. Les filtres se cumulent.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<form aria-label="Filtres" style="flex: 1 1 240px; max-width: 280px; background: #17171F; border: 1px solid #26262F; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Filtres</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-genre" style="font-size: 14px; color: #D4D4DC; font-weight: 500">Genre</label>
+<select id="f-genre" style="height: 44px; border-radius: 10px; border: 1px solid #A78BFA; background: #0E0E12; color: #F2F2F5; padding: 0 10px">
+<option>Tous les genres</option><option selected="selected">Rap US</option><option>Rap FR</option><option>Pop</option><option>R&amp;B</option><option>Rock</option><option>Electro</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-type" style="font-size: 14px; color: #D4D4DC; font-weight: 500">Type</label>
+<select id="f-type" style="height: 44px; border-radius: 10px; border: 1px solid #A78BFA; background: #0E0E12; color: #F2F2F5; padding: 0 10px">
+<option>Tous les types</option><option selected="selected">Album</option><option>Single</option><option>Compilation</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-dec" style="font-size: 14px; color: #D4D4DC; font-weight: 500">Décennie</label>
+<select id="f-dec" style="height: 44px; border-radius: 10px; border: 1px solid #A78BFA; background: #0E0E12; color: #F2F2F5; padding: 0 10px">
+<option>Toutes</option><option>1970s</option><option>1990s</option><option>2000s</option><option selected="selected">2010s</option><option>2020s</option>
+</select>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; color: #D4D4DC; font-weight: 500; padding: 0; margin-bottom: 6px">Albums par page</legend>
+<div style="display: flex; gap: 8px">
+<label style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #A78BFA; color: #14101F; font-weight: 600"><input type="radio" name="pp" checked="checked" class="sr">10</label>
+<label style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #33333F; color: #F2F2F5; font-weight: 600"><input type="radio" name="pp" class="sr">20</label>
+<label style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #33333F; color: #F2F2F5; font-weight: 600"><input type="radio" name="pp" class="sr">30</label>
+</div>
+</fieldset>
+<button type="button" style="height: 46px; border: 0; border-radius: 12px; background: #A78BFA; color: #14101F; font: inherit; font-weight: 600; cursor: pointer">Appliquer</button>
+<a href="albums.html" style="text-align: center; font-size: 14px">Réinitialiser les filtres</a>
+</form>
+
+<section aria-label="Résultats" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-weight: 600; margin-right: 8px">24 albums</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1E1B2E; color: #C4B5FD; font-size: 14px">Rap US</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1E1B2E; color: #C4B5FD; font-size: 14px">Album</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #1E1B2E; color: #C4B5FD; font-size: 14px">2010s</span>
+<span style="margin-left: auto; color: #A1A1AE; font-size: 14px">Page 1 sur 3</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 20px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #3B2F5C; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">good kid, m.A.A.d city</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">good kid, m.A.A.d city</a>
+<span style="color: #A1A1AE; font-size: 14px">Kendrick Lamar · 2012</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C4A2F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">To Pimp a Butterfly</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">To Pimp a Butterfly</a>
+<span style="color: #A1A1AE; font-size: 14px">Kendrick Lamar · 2015</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C2F2F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">DAMN.</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">DAMN.</a>
+<span style="color: #A1A1AE; font-size: 14px">Kendrick Lamar · 2017</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F4A5C; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">2014 Forest Hills Drive</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">2014 Forest Hills Drive</a>
+<span style="color: #A1A1AE; font-size: 14px">J. Cole · 2014</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F5C45; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">KOD</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">KOD</a>
+<span style="color: #A1A1AE; font-size: 14px">J. Cole · 2018</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #4A3A2A; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">Rodeo</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">Rodeo</a>
+<span style="color: #A1A1AE; font-size: 14px">Travis Scott · 2015</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C2F4A; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">Astroworld</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">Astroworld</a>
+<span style="color: #A1A1AE; font-size: 14px">Travis Scott · 2018</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #3A3A2A; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">Take Care</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">Take Care</a>
+<span style="color: #A1A1AE; font-size: 14px">Drake · 2011</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F5C4F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">Flower Boy</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">Flower Boy</a>
+<span style="color: #A1A1AE; font-size: 14px">Tyler, The Creator · 2017</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="album.html" style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C2F55; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; color: #F2F2F5; text-decoration: none">IGOR</a>
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; text-decoration: none">IGOR</a>
+<span style="color: #A1A1AE; font-size: 14px">Tyler, The Creator · 2019</span>
+</div>
+<button type="button" aria-label="Ajouter aux favoris" style="flex: none; width: 44px; height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 10px; background: transparent; color: #A1A1AE; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</button>
+</div>
+</div>
+
+</div>
+
+<nav aria-label="Pagination" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 12px">
+<span style="height: 44px; padding: 0 14px; display: flex; align-items: center; color: #5E5E6B">« Précédent</span>
+<a href="albums.html" aria-current="page" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #A78BFA; color: #14101F; font-weight: 600; text-decoration: none">1</a>
+<a href="albums.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #33333F; color: #F2F2F5; text-decoration: none">2</a>
+<a href="albums.html" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #33333F; color: #F2F2F5; text-decoration: none">3</a>
+<a href="albums.html" style="height: 44px; padding: 0 14px; display: flex; align-items: center; color: #C4B5FD; text-decoration: none; font-weight: 500">Suivant »</a>
+</nav>
+</section>
+</div>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

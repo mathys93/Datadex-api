@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · Favoris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{font:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h1 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Favoris</h1>
+<p style="margin: 0; color: #A1A1AE">4 albums mis de côté. La liste est commune à tous les visiteurs et enregistrée sur le serveur.</p>
+</div>
+
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+
+<li style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 14px; border-radius: 16px; background: #17171F; border: 1px solid #26262F">
+<a href="album.html" aria-label="Ouvrir Random Access Memories" style="flex: none; width: 88px; height: 88px; border-radius: 12px; background: #2F5C45"></a>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; font-size: 18px; text-decoration: none">Random Access Memories</a>
+<a href="artiste.html" style="color: #D4D4DC; font-size: 15px; text-decoration: none">Daft Punk</a>
+<span style="color: #A1A1AE; font-size: 14px">Electro · 2013 · ajouté le 12/12</span>
+</span>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #5C2F3A; background: transparent; color: #FCA5B4; font: inherit; font-weight: 600; cursor: pointer">Retirer</button>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 14px; border-radius: 16px; background: #17171F; border: 1px solid #26262F">
+<a href="album.html" aria-label="Ouvrir Blonde" style="flex: none; width: 88px; height: 88px; border-radius: 12px; background: #5C4A2F"></a>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; font-size: 18px; text-decoration: none">Blonde</a>
+<a href="artiste.html" style="color: #D4D4DC; font-size: 15px; text-decoration: none">Frank Ocean</a>
+<span style="color: #A1A1AE; font-size: 14px">R&amp;B · 2016 · ajouté le 12/12</span>
+</span>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #5C2F3A; background: transparent; color: #FCA5B4; font: inherit; font-weight: 600; cursor: pointer">Retirer</button>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 14px; border-radius: 16px; background: #17171F; border: 1px solid #26262F">
+<a href="album.html" aria-label="Ouvrir Deux frères" style="flex: none; width: 88px; height: 88px; border-radius: 12px; background: #5C2F4A"></a>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; font-size: 18px; text-decoration: none">Deux frères</a>
+<a href="artiste.html" style="color: #D4D4DC; font-size: 15px; text-decoration: none">PNL</a>
+<span style="color: #A1A1AE; font-size: 14px">Rap FR · 2019 · ajouté le 13/12</span>
+</span>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #5C2F3A; background: transparent; color: #FCA5B4; font: inherit; font-weight: 600; cursor: pointer">Retirer</button>
+</li>
+
+<li style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 14px; border-radius: 16px; background: #17171F; border: 1px solid #26262F">
+<a href="album.html" aria-label="Ouvrir AM" style="flex: none; width: 88px; height: 88px; border-radius: 12px; background: #2F3B5C"></a>
+<span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<a href="album.html" style="color: #F2F2F5; font-weight: 600; font-size: 18px; text-decoration: none">AM</a>
+<a href="artiste.html" style="color: #D4D4DC; font-size: 15px; text-decoration: none">Arctic Monkeys</a>
+<span style="color: #A1A1AE; font-size: 14px">Rock · 2013 · ajouté le 14/12</span>
+</span>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #5C2F3A; background: transparent; color: #FCA5B4; font: inherit; font-weight: 600; cursor: pointer">Retirer</button>
+</li>
+
+</ul>
+
+<section aria-labelledby="t-vide" style="border: 1px dashed #3A3A48; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<p style="margin: 0; color: #A1A1AE; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em">État vide</p>
+<h2 id="t-vide" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Aucun favori pour l'instant</h2>
+<p style="margin: 0; color: #A1A1AE">Ajoute un album avec le cœur, depuis la collection ou sa page.</p>
+<a href="albums.html" style="margin-top: 6px; height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 12px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600; display: flex; align-items: center">Parcourir les albums</a>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" aria-current="page" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5; font: inherit">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+
+<section style="padding: 72px 0 56px; display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+<p style="margin: 0; color: #C4B5FD; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">41 artistes · 6 genres · données Spotify</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05; font-weight: 700">Toute la discographie de tes artistes, au même endroit.</h1>
+<p style="margin: 0; color: #A1A1AE; font-size: 18px; max-width: 620px">Parcours les albums du rap US au rock, filtre par genre, type ou décennie, et garde tes préférés dans les favoris.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="albums.html" style="padding: 14px 22px; border-radius: 12px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Explorer les albums</a>
+<a href="favoris.html" style="padding: 14px 22px; border-radius: 12px; border: 1px solid #3A3A48; color: #F2F2F5; text-decoration: none; font-weight: 600">Voir les favoris</a>
+</div>
+</section>
+
+<section aria-labelledby="t-genres" style="padding-bottom: 56px">
+<h2 id="t-genres" style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Par genre</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px">
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #A78BFA"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">Rap US</span>
+<span style="color: #A1A1AE; font-size: 14px">10 artistes</span>
+</a>
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #F472B6"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">Rap FR</span>
+<span style="color: #A1A1AE; font-size: 14px">8 artistes</span>
+</a>
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #FBBF24"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">Pop</span>
+<span style="color: #A1A1AE; font-size: 14px">6 artistes</span>
+</a>
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #FB923C"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">R&amp;B</span>
+<span style="color: #A1A1AE; font-size: 14px">5 artistes</span>
+</a>
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #60A5FA"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">Rock</span>
+<span style="color: #A1A1AE; font-size: 14px">6 artistes</span>
+</a>
+
+<a href="albums.html" style="padding: 20px; border-radius: 14px; background: #17171F; border: 1px solid #26262F; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+<span style="width: 28px; height: 6px; border-radius: 3px; background: #34D399"></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #F2F2F5">Electro</span>
+<span style="color: #A1A1AE; font-size: 14px">6 artistes</span>
+</a>
+
+</div>
+</section>
+
+<section aria-labelledby="t-recents" style="padding-bottom: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 20px">
+<h2 id="t-recents" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Albums les plus récents</h2>
+<a href="albums.html" style="font-weight: 500">Tout voir</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 20px">
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #3B2F5C; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">GNX</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">GNX</span>
+<span style="color: #A1A1AE; font-size: 14px">Kendrick Lamar · 2024</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F4A5C; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">Hit Me Hard and Soft</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Hit Me Hard and Soft</span>
+<span style="color: #A1A1AE; font-size: 14px">Billie Eilish · 2024</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C2F4A; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">Hyperdrama</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Hyperdrama</span>
+<span style="color: #A1A1AE; font-size: 14px">Justice · 2024</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #4A3A2A; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">Utopia</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Utopia</span>
+<span style="color: #A1A1AE; font-size: 14px">Travis Scott · 2023</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F5C4F; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">SOS</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">SOS</span>
+<span style="color: #A1A1AE; font-size: 14px">SZA · 2022</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #4A2F5C; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #F2F2F5">The Car</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">The Car</span>
+<span style="color: #A1A1AE; font-size: 14px">Arctic Monkeys · 2022</span>
+</span>
+</a>
+
+</div>
+</section>
+
+<section aria-labelledby="t-artistes" style="padding-bottom: 72px">
+<h2 id="t-artistes" style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Artistes à découvrir</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #2F5C45; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">DP</span>
+<span style="color: #F2F2F5; font-weight: 600">Daft Punk</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">Electro</span>
+</a>
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #5C2F4A; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">PNL</span>
+<span style="color: #F2F2F5; font-weight: 600">PNL</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">Rap FR</span>
+</a>
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #5C4A2F; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">FO</span>
+<span style="color: #F2F2F5; font-weight: 600">Frank Ocean</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">R&amp;B</span>
+</a>
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #2F3B5C; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">AM</span>
+<span style="color: #F2F2F5; font-weight: 600">Arctic Monkeys</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">Rock</span>
+</a>
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #4A2F5C; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">DC</span>
+<span style="color: #F2F2F5; font-weight: 600">Doja Cat</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">Rap US</span>
+</a>
+
+<a href="artiste.html" style="width: 132px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #5C2F2F; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #F2F2F5">DL</span>
+<span style="color: #F2F2F5; font-weight: 600">Dua Lipa</span>
+<span style="color: #A1A1AE; font-size: 13px; margin-top: -8px">Pop</span>
+</a>
+
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>

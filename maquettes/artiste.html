@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataDex · Arctic Monkeys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E12}
+a{color:#C4B5FD}a:hover{color:#E9D5FF}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{font:inherit}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0E0E12; color: #F2F2F5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; display: flex; flex-direction: column">
+
+<header style="border-bottom: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="accueil.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #F2F2F5; text-decoration: none">Data<span style="color: #A78BFA">Dex</span></a>
+<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="accueil.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Accueil</a>
+<a href="albums.html" style="padding: 10px 14px; border-radius: 8px; background: #1E1B2E; color: #C4B5FD; text-decoration: none; font-weight: 500">Albums</a>
+<a href="favoris.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">Favoris</a>
+<a href="a-propos.html" style="padding: 10px 14px; border-radius: 8px; color: #D4D4DC; text-decoration: none; font-weight: 500">À propos</a>
+</nav>
+<div style="margin-left: auto; flex: 1 1 260px; max-width: 380px; display: flex; gap: 8px">
+<label for="q" class="sr">Rechercher un album ou un artiste</label>
+<input id="q" type="search" placeholder="Album ou artiste…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #33333F; background: #17171F; color: #F2F2F5">
+<a href="recherche.html" style="height: 44px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: 10px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600">Rechercher</a>
+</div>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div data-picture-slot="data-picture-slot" style="flex: none; width: 200px; height: 200px; border-radius: 50%; background: #2F3B5C; display: flex; align-items: center; justify-content: center; color: #C9D2EA; font-size: 14px">Photo de l'artiste</div>
+<div style="flex: 999 1 360px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; color: #C4B5FD; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Artiste · Rock</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05">Arctic Monkeys</h1>
+<p style="margin: 0; color: #A1A1AE">7 albums dans la collection · de 2006 à 2022</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<a href="albums.html" style="height: 46px; box-sizing: border-box; padding: 0 18px; border-radius: 12px; background: #A78BFA; color: #14101F; text-decoration: none; font-weight: 600; display: flex; align-items: center">Voir ses albums</a>
+<a href="artiste.html" style="height: 46px; box-sizing: border-box; padding: 0 18px; border-radius: 12px; border: 1px solid #3A3A48; color: #F2F2F5; text-decoration: none; font-weight: 600; display: flex; align-items: center">Ouvrir dans Spotify</a>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section aria-labelledby="t-bio" style="flex: 3 1 420px; background: #17171F; border: 1px solid #26262F; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="t-bio" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Biographie</h2>
+<span style="color: #A1A1AE; font-size: 13px">Source : Wikipedia</span>
+</div>
+<p style="margin: 0; color: #D4D4DC">Arctic Monkeys est un groupe de rock britannique formé en 2002 à Sheffield. Il réunit Alex Turner (chant, guitare), Jamie Cook (guitare), Nick O'Malley (basse) et Matt Helders (batterie).</p>
+<p style="margin: 0; color: #D4D4DC">À sa sortie en 2006, leur premier album <em>Whatever People Say I Am, That's What I'm Not</em> devient le premier album s'étant vendu le plus vite de l'histoire au Royaume-Uni.</p>
+<a href="artiste.html" style="font-weight: 500; margin-top: auto">Lire l'article complet sur Wikipédia</a>
+</section>
+
+<section aria-labelledby="t-concerts" style="flex: 2 1 320px; background: #17171F; border: 1px solid #26262F; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="t-concerts" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Prochains concerts</h2>
+<span style="color: #A1A1AE; font-size: 13px">Source : Ticketmaster</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+
+<li style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid #26262F">
+<span style="flex: none; width: 56px; text-align: center; display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">[JJ]</span>
+<span style="color: #C4B5FD; font-size: 13px; font-weight: 600">[MOIS]</span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 600">[Salle]</span>
+<span style="color: #A1A1AE; font-size: 14px">[Ville, pays]</span>
+</span>
+<a href="artiste.html" style="flex: none; font-weight: 600; font-size: 14px">Billets</a>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid #26262F">
+<span style="flex: none; width: 56px; text-align: center; display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">[JJ]</span>
+<span style="color: #C4B5FD; font-size: 13px; font-weight: 600">[MOIS]</span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 600">[Salle]</span>
+<span style="color: #A1A1AE; font-size: 14px">[Ville, pays]</span>
+</span>
+<a href="artiste.html" style="flex: none; font-weight: 600; font-size: 14px">Billets</a>
+</li>
+
+<li style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid #26262F">
+<span style="flex: none; width: 56px; text-align: center; display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">[JJ]</span>
+<span style="color: #C4B5FD; font-size: 13px; font-weight: 600">[MOIS]</span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 600">[Salle]</span>
+<span style="color: #A1A1AE; font-size: 14px">[Ville, pays]</span>
+</span>
+<a href="artiste.html" style="flex: none; font-weight: 600; font-size: 14px">Billets</a>
+</li>
+
+</ul>
+<p style="margin: 0; color: #A1A1AE; font-size: 14px">Sans date annoncée, la carte affiche « Aucun concert prévu pour le moment ».</p>
+</section>
+</div>
+
+<section aria-labelledby="t-albums">
+<h2 id="t-albums" style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Albums</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px">
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #3A3A2A; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">Whatever People Say I Am, That's What I'm Not</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Whatever People Say I Am, That's What I'm Not</span>
+<span style="color: #A1A1AE; font-size: 14px">2006</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C2F2F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">Favourite Worst Nightmare</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Favourite Worst Nightmare</span>
+<span style="color: #A1A1AE; font-size: 14px">2007</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F4A5C; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">Humbug</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Humbug</span>
+<span style="color: #A1A1AE; font-size: 14px">2009</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #5C4A2F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">Suck It and See</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Suck It and See</span>
+<span style="color: #A1A1AE; font-size: 14px">2011</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F3B5C; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">AM</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">AM</span>
+<span style="color: #A1A1AE; font-size: 14px">2013</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #4A2F5C; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">Tranquility Base Hotel &amp; Casino</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">Tranquility Base Hotel &amp; Casino</span>
+<span style="color: #A1A1AE; font-size: 14px">2018</span>
+</span>
+</a>
+
+<a href="album.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="aspect-ratio: 1 / 1; border-radius: 12px; background: #2F5C4F; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.1; color: #F2F2F5">The Car</span>
+<span style="display: flex; flex-direction: column">
+<span style="color: #F2F2F5; font-weight: 600">The Car</span>
+<span style="color: #A1A1AE; font-size: 14px">2022</span>
+</span>
+</a>
+
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #26262F">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #A1A1AE; font-size: 14px">
+<span><strong style="color: #F2F2F5">DataDex</strong> · projet étudiant 2026</span>
+<span>Données : Spotify · Wikipedia · Ticketmaster</span>
+<a href="a-propos.html">À propos du projet</a>
+</div>
+</footer>
+</div>
+</body>
+</html>
